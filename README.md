@@ -1,10 +1,28 @@
 # Diet Analytics Cloud
 
-Nutrition analytics for a recipe dataset (`All_Diets.csv`: diet type, cuisine, protein, carbs, fat), built in stages from a Dockerized analysis script to a serverless Azure backend with a Flask dashboard.
+Nutrition analytics for a recipe dataset (diet type, cuisine, protein, carbs, fat): a Dockerized analysis pipeline with CI/CD (Phase 1), then a serverless Azure Functions backend with a Flask dashboard (Phase 2).
 
-SAIT Software Development team project, Oct to Dec 2025.
+SAIT Software Development team project (Oct to Dec 2025) with Gurman Harika and Parminder.
 
-> 한국어 요약: 레시피 영양 데이터(식단 종류별 단백질·탄수화물·지방)를 분석하는 프로젝트예요. 1단계는 분석 스크립트를 Docker 이미지로 만들고 GitHub Actions로 빌드·실행했고, 2단계는 Azure Functions 백엔드와 Flask 대시보드로 옮겼어요. SAIT 팀 프로젝트입니다.
+## What I built
+
+- **Analysis pipeline:** `data_analysis.py` cleans the data and computes average macros per diet, top protein recipes and most common cuisine, then saves CSVs and charts.
+- **Docker + CI/CD:** the Dockerfile, docker-compose setup and the GitHub Actions pipeline that builds, pushes and runs the image.
+- **Azure Functions backend:** the blob trigger that reprocesses the data when the CSV changes, and the HTTP endpoint `GET /api/diet-results`.
+- **First Flask dashboard** that reads those results, plus the CI checks.
+
+Teammates added the Azurite simulation script, the login and GitHub OAuth pages, and later chart and styling updates.
+
+## Output
+
+Charts produced by `phase1-docker/data_analysis.py` from the included dataset:
+
+![Average macronutrients by diet type](docs/images/bar_avg_macros_by_diet.png)
+![Heatmap of average macronutrients by diet type](docs/images/heatmap_avg_macros_by_diet.png)
+
+**Architecture:** CSV in Blob Storage → Azure Function (blob trigger) cleans data and writes summaries → HTTP Function serves results → Flask dashboard shows charts.
+
+> 한국어 요약: 레시피 영양 데이터(식단 종류별 단백질·탄수화물·지방)를 분석하는 SAIT 팀 프로젝트예요. 제가 분석 스크립트, Docker와 GitHub Actions 파이프라인, Azure Functions 백엔드(Blob 트리거와 결과 API), 첫 Flask 대시보드를 만들었어요.
 
 ## What it does
 
@@ -60,16 +78,6 @@ The local user database is created at `instance/users.db` on first run. It is gi
 ## Tech
 
 Python, pandas, matplotlib, seaborn, Docker, docker-compose, GitHub Actions, Azure Functions, Azure Blob Storage (Azurite locally), Flask, Flask-SQLAlchemy, Authlib (GitHub OAuth).
-
-## Team and my part
-
-Team project with Gurman Harika and Parminder (names as in the original commit history).
-
-My part (Dongjeen Han):
-- Phase 1: set up the analysis script, Dockerfile, docker-compose and the GitHub Actions pipeline that builds, pushes and runs the image.
-- Phase 2: started the Azure Functions backend (blob trigger), added the HTTP results endpoint and the first Flask dashboard, and set up CI.
-
-Teammates added the Azurite simulation script, the login and GitHub OAuth pages, and later chart and styling updates.
 
 ## Notes
 
