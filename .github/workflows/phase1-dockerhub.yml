@@ -1,0 +1,36 @@
+# Phase 1 pipeline: build the analysis image, push it to Docker Hub and run it.
+# Manual only. Needs DOCKERHUB_USERNAME and DOCKERHUB_TOKEN repository secrets.
+name: phase1-dockerhub
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-push-run:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: phase1-docker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build and push
+        run: |
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/diet-analysis:latest .
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/diet-analysis:latest
+      - name: Run the container (simulated deployment)
+        run: |
+          mkdir -p outputs
+          docker run --rm \
+            -v "$PWD/data:/app/data" \
+            -v "$PWD/outputs:/app/outputs" \
+            ${{ secrets.DOCKERHUB_USERNAME }}/diet-analysis:latest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase1-outputs
+          path: phase1-docker/outputs
+          if-no-files-found: warn

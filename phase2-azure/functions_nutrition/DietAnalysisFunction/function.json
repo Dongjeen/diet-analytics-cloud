@@ -1,0 +1,26 @@
+{
+  "scriptFile": "__init__.py",
+  "bindings": [
+    {
+      "name": "inputBlob",
+      "type": "blobTrigger",
+      "direction": "in",
+      "path": "datasets/All_Diets.csv",
+      "connection": "AzureWebJobsStorage"
+    },
+    {
+      "name": "cleanedBlob",
+      "type": "blob",
+      "direction": "out",
+      "path": "datasets/Cleaned_All_Diets.csv",
+      "connection": "AzureWebJobsStorage"
+    },
+    {
+      "name": "summaryBlob",
+      "type": "blob",
+      "direction": "out",
+      "path": "datasets/summaries.json",
+      "connection": "AzureWebJobsStorage"
+    }
+  ]
+}

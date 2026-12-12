@@ -1,0 +1,10 @@
+flask
+flask_sqlalchemy
+pandas
+matplotlib
+seaborn
+authlib
+python-dotenv
+requests
+gunicorn
+

@@ -1,0 +1,296 @@
+﻿/* ------------------------------
+   Base
+------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f8f9fb;
+  color: #222;
+}
+
+/* ------------------------------
+   Layout
+------------------------------ */
+header {
+  background: linear-gradient(90deg, #4c6ef5, #5e60ce);
+  color: #fff;
+  padding: 25px 40px;
+  font-size: 24px;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 30px;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 60px;
+}
+
+h1,
+h2 {
+  margin: 0 0 20px;
+}
+
+.explore {
+  margin-bottom: 40px;
+}
+
+.pager-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  font-size: 15px;
+  color: #9ca3af;
+}
+
+/* ------------------------------
+   Filters / form
+------------------------------ */
+.api {
+  margin-top: 50px;
+}
+
+.filters-inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+/* Label styling */
+.filters-inline label {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Input + Select uniform styling */
+.filters-inline input,
+.filters-inline select {
+  height: 40px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid #d0d5dd;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  min-width: 220px;
+  transition: all 0.2s ease;
+}
+
+/* Focus effect */
+.filters-inline input:focus,
+.filters-inline select:focus {
+  border-color: #5e60ce;
+  box-shadow: 0 0 0 3px rgba(94, 96, 206, 0.2);
+}
+
+/* Placeholder styling */
+.filters-inline input::placeholder {
+  color: #999;
+}
+
+label {
+  font-weight: 600;
+}
+
+select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  outline: none;
+  background-color: #fff;
+}
+
+select:focus {
+  border-color: #4c6ef5;
+  box-shadow: 0 0 0 2px rgba(76, 110, 245, 0.2);
+}
+
+/* ------------------------------
+   Buttons
+------------------------------ */
+.button-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.button-row button {
+  border: none;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.button-row .blue {
+  background: #1d72b8;
+}
+
+.button-row .green {
+  background: #10b981;
+}
+
+.button-row .purple {
+  background: #6b5b95;
+}
+
+.button-row button:hover {
+  opacity: 0.95;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.button-row button:focus-visible {
+  outline: 2px solid #4c6ef5;
+  outline-offset: 2px;
+}
+
+/* ------------------------------
+   Pagination
+------------------------------ */
+.pagination {
+  margin-top: 60px;
+  text-align: center;
+}
+
+.pager {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.pager button {
+  background: #e0e7ff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 15px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.pager button.active {
+  background: #1d72b8;
+  color: #fff;
+}
+
+.pager button:hover {
+  background: #c7d2fe;
+  transform: translateY(-1px);
+}
+
+.pager button:focus-visible {
+  outline: 2px solid #4c6ef5;
+  outline-offset: 2px;
+}
+
+/* ------------------------------
+   Results / charts
+------------------------------ */
+.results {
+  margin-top: 40px;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.chart-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-description {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  margin-bottom: -5px;
+}
+
+.chart-description h3 {
+  margin: 0 0 6px;
+  color: #1d3557;
+  font-size: 18px;
+}
+
+.chart-description p {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.chart-grid img {
+  width: 100%;
+  display: block;
+  background: #fff;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* ------------------------------
+   Recipe/Cluster List
+------------------------------ */
+.recipe-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.recipe-list li {
+  background: #fff;
+  padding: 15px 20px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recipe-list li:hover {
+  transform: translateX(5px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* ------------------------------
+   Responsive tweaks
+------------------------------ */
+@media (max-width: 768px) {
+  main {
+    padding: 30px 20px;
+  }
+
+  header {
+    padding: 20px;
+    font-size: 20px;
+  }
+
+  .button-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

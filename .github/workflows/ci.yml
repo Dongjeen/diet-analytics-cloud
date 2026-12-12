@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  phase1-docker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: phase1-docker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run the analysis on the sample dataset
+        run: python data_analysis.py --csv data/All_Diets.csv --out outputs --topn 5
+      - name: Build the Docker image
+        run: docker build -t diet-analysis:ci .
+
+  phase2-azure:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: phase2-azure
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Syntax check
+        run: python -m py_compile app.py data_analysis.py functions_nutrition/*/__init__.py

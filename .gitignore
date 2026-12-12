@@ -1,0 +1,26 @@
+# Secrets and local settings
+.env
+*.env
+!.env.example
+local.settings.json
+
+# Local databases (user accounts live here; never commit them)
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated files
+outputs/
+simulated_nosql/
+phase2-azure/Cleaned_All_Diets.csv
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
